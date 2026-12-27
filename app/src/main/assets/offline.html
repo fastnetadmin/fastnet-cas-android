@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FastNet CAS</title>
+<style>html,body{margin:0;height:100%}body{background:#0F7A4C;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+svg{width:116px;height:116px}.w{animation:b 1.4s ease-in-out infinite}.w2{animation-delay:.2s}.w3{animation-delay:.4s}.w4{animation-delay:.6s}
+@keyframes b{0%,100%{opacity:.18}45%,60%{opacity:1}}p{margin:20px 0 4px;font-weight:600}small{opacity:.8}
+button{margin-top:22px;background:#fff;color:#0F7A4C;border:0;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:600}</style></head>
+<body><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="w" d="M12 20h.01"/><path class="w w2" d="M8.5 16.429a5 5 0 0 1 7 0"/><path class="w w3" d="M5 12.859a10 10 0 0 1 14 0"/><path class="w w4" d="M2 8.82a15 15 0 0 1 20 0"/></svg>
+<p>Waiting for connection…</p><small>Inasubiri mtandao…</small><button onclick="go()">Try again</button>
+<script>function go(){location.href='https://fastnet.cam/cas/app.php'}window.addEventListener('online',go);setInterval(function(){if(navigator.onLine)go()},8000);</script>
+</body></html>
