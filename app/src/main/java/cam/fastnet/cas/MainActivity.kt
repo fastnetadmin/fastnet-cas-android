@@ -10,6 +10,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.print.PrintAttributes
+import android.print.PrintManager
+import android.webkit.JavascriptInterface
 import android.webkit.CookieManager
 import android.webkit.URLUtil
 import android.webkit.WebChromeClient
@@ -66,6 +69,18 @@ class MainActivity : AppCompatActivity() {
             setSupportZoom(false)
             userAgentString = "$userAgentString FastNetCAS-Android/${BuildConfig.VERSION_NAME}"
         }
+
+        // lets CAS pages open Android's print screen (print or "Save as PDF"), e.g. the voucher print sheet
+        web.addJavascriptInterface(object {
+            @JavascriptInterface
+            fun print() {
+                runOnUiThread {
+                    val pm = getSystemService(PRINT_SERVICE) as PrintManager
+                    val name = "FastNet vouchers"
+                    pm.print(name, web.createPrintDocumentAdapter(name), PrintAttributes.Builder().build())
+                }
+            }
+        }, "FastNetApp")
 
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
